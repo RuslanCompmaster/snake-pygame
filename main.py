@@ -51,7 +51,7 @@ class Apple(GameObject):
     def __init__(self, body_color: tuple[int, int, int] = APPLE_COLOR):
         """Создаёт яблоко в случайной клетке поля."""
         super().__init__(body_color)
-        self.body_color: tuple[int, int, int] = body_color
+        self.body_color = body_color
         self.randomize_position()
 
     def randomize_position(self):
@@ -63,7 +63,8 @@ class Apple(GameObject):
     def draw(self, surface):
         """Рисует яблоко — квадрат размером в одну клетку."""
         rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
-        pygame.draw.rect(surface, self.body_color, rect)
+        if self.body_color is not None:
+            pygame.draw.rect(surface, self.body_color, rect)
         pygame.draw.rect(surface, BORDER_COLOR, rect, 1)
 
 
@@ -73,7 +74,7 @@ class Snake(GameObject):
     def __init__(self, body_color: tuple[int, int, int] = SNAKE_COLOR):
         """Создаёт змейку в начальном состоянии."""
         super().__init__(body_color)
-        self.body_color: tuple[int, int, int] = body_color
+        self.body_color = body_color
         self.length: int = 1
         self.positions: list[tuple[int, int]] = [SCREEN_CENTER]
         self.direction: tuple[int, int] = RIGHT
@@ -119,9 +120,11 @@ class Snake(GameObject):
 
     def draw(self, surface):
         """Рисует сегменты змейки и затирает удалённый хвост."""
+        color = self.body_color
         for position in self.positions:
             rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
-            pygame.draw.rect(surface, self.body_color, rect)
+            if color is not None:
+                pygame.draw.rect(surface, color, rect)
             pygame.draw.rect(surface, BORDER_COLOR, rect, 1)
 
         if self.last:
