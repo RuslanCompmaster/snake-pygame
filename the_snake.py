@@ -7,6 +7,9 @@ from random import choice, randint
 
 import pygame
 
+# Инициализация PyGame:
+pygame.init()
+
 # Константы для размеров поля и сетки:
 SCREEN_WIDTH, SCREEN_HEIGHT = 640, 480
 GRID_SIZE = 20
@@ -22,14 +25,29 @@ DOWN = (0, 1)
 LEFT = (-1, 0)
 RIGHT = (1, 0)
 
-# Цвета:
+# Цвет фона - чёрный:
 BOARD_BACKGROUND_COLOR = (0, 0, 0)
+
+# Цвет границы ячейки:
 BORDER_COLOR = (93, 216, 228)
+
+# Цвет яблока:
 APPLE_COLOR = (255, 0, 0)
+
+# Цвет змейки:
 SNAKE_COLOR = (0, 255, 0)
 
 # Скорость движения змейки:
 SPEED = 10
+
+# Настройка игрового окна:
+screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), 0, 32)
+
+# Заголовок окна игрового поля:
+pygame.display.set_caption('Змейка')
+
+# Настройка времени:
+clock = pygame.time.Clock()
 
 
 class GameObject:
@@ -81,6 +99,7 @@ class Snake(GameObject):
         self.next_direction: tuple[int, int] | None = None
         self.last: tuple[int, int] | None = None
         self.reset()
+        self.direction = RIGHT
 
     def get_head_position(self) -> tuple[int, int]:
         """Возвращает координаты головы змейки."""
@@ -108,9 +127,7 @@ class Snake(GameObject):
         self.next_direction = None
         self.last = None
 
-    def update_direction(
-        self, next_direction: tuple[int, int] | None = None
-    ):
+    def update_direction(self, next_direction: tuple[int, int] | None = None):
         """Применяет направление, выбранное игроком."""
         if next_direction is not None:
             self.next_direction = next_direction
@@ -151,11 +168,6 @@ def handle_keys(game_object: Snake):
 
 def main():
     """Запускает основной игровой цикл."""
-    pygame.init()
-    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-    pygame.display.set_caption('Змейка')
-    clock = pygame.time.Clock()
-
     snake = Snake()
     apple = Apple()
 
