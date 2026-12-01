@@ -1,5 +1,7 @@
 """Игра «Змейка» (проект «Изгиб Питона») на pygame."""
 
+from __future__ import annotations
+
 import sys
 from random import choice, randint
 
@@ -33,10 +35,10 @@ SPEED = 10
 class GameObject:
     """Базовый класс для игровых объектов."""
 
-    def __init__(self, body_color=None):
+    def __init__(self, body_color: tuple[int, int, int] | None = None):
         """Инициализирует объект в центре игрового поля."""
-        self.position = SCREEN_CENTER
-        self.body_color = body_color
+        self.position: tuple[int, int] = SCREEN_CENTER
+        self.body_color: tuple[int, int, int] | None = body_color
 
     def draw(self, surface):
         """Отрисовывает объект (переопределяется в наследниках)."""
@@ -46,9 +48,10 @@ class GameObject:
 class Apple(GameObject):
     """Яблоко, которое змейка должна съесть."""
 
-    def __init__(self, body_color=APPLE_COLOR):
+    def __init__(self, body_color: tuple[int, int, int] = APPLE_COLOR):
         """Создаёт яблоко в случайной клетке поля."""
         super().__init__(body_color)
+        self.body_color: tuple[int, int, int] = body_color
         self.randomize_position()
 
     def randomize_position(self):
@@ -67,12 +70,18 @@ class Apple(GameObject):
 class Snake(GameObject):
     """Змейка: движение, рост и проверка столкновений."""
 
-    def __init__(self, body_color=SNAKE_COLOR):
+    def __init__(self, body_color: tuple[int, int, int] = SNAKE_COLOR):
         """Создаёт змейку в начальном состоянии."""
         super().__init__(body_color)
+        self.body_color: tuple[int, int, int] = body_color
+        self.length: int = 1
+        self.positions: list[tuple[int, int]] = [SCREEN_CENTER]
+        self.direction: tuple[int, int] = RIGHT
+        self.next_direction: tuple[int, int] | None = None
+        self.last: tuple[int, int] | None = None
         self.reset()
 
-    def get_head_position(self):
+    def get_head_position(self) -> tuple[int, int]:
         """Возвращает координаты головы змейки."""
         return self.positions[0]
 
@@ -98,7 +107,9 @@ class Snake(GameObject):
         self.next_direction = None
         self.last = None
 
-    def update_direction(self, next_direction=None):
+    def update_direction(
+        self, next_direction: tuple[int, int] | None = None
+    ):
         """Применяет направление, выбранное игроком."""
         if next_direction is not None:
             self.next_direction = next_direction
@@ -118,7 +129,7 @@ class Snake(GameObject):
             pygame.draw.rect(surface, BOARD_BACKGROUND_COLOR, last_rect)
 
 
-def handle_keys(game_object):
+def handle_keys(game_object: Snake):
     """Обрабатывает нажатия клавиш и меняет направление змейки."""
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
